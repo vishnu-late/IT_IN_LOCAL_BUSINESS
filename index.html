@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Frontier | Professional IT Project Portfolio</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Icon Libraries (Font Awesome) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- AOS Animation Library CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Leaflet Map CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+    <!-- External Project CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav>
+        <a href="#" class="logo"><i class="fas fa-microchip"></i> <span>SmartBiz</span></a>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#map-zone">Field Map</a></li>
+            <li><a href="#insights">Dashboard</a></li>
+            <li><a href="#demo">Live Simulator</a></li>
+        </ul>
+        <a href="#demo" class="btn-prime" style="padding: 12px 28px; border-radius: 12px; font-size: 0.95rem;">Launch POS</a>
+    </nav>
+
+    <!-- 1. Hero Section -->
+    <section class="hero" id="home">
+        <!-- Floating Animated Background Icons -->
+        <i class="fas fa-qrcode hero-floating-icon i1"></i>
+        <i class="fas fa-credit-card hero-floating-icon i2"></i>
+        <i class="fas fa-chart-line hero-floating-icon i3"></i>
+
+        <div class="hero-content" data-aos="fade-right" data-aos-duration="1200">
+            <span class="sub-tag" style="color: var(--primary); font-weight: 800; letter-spacing: 4px; font-size: 0.85rem; text-transform: uppercase;">Next-Gen IT Project 2026</span>
+            <h1>Digital Frontier of <span>Local Retail</span></h1>
+            <p>Experience the future of micro-commerce where every local vendor is empowered by cloud-based intelligence and instant digital payments.</p>
+            <div class="hero-actions" style="display: flex; gap: 20px; align-items: center;">
+                <a href="#map-zone" class="btn-prime">Explore Research Map <i class="fas fa-map-marked-alt"></i></a>
+                <a href="#insights" class="secondary-link" style="color: var(--text-main); font-weight: 800; text-decoration: none; border-bottom: 3px solid var(--primary); padding-bottom: 5px;">View Study Analysis</a>
+            </div>
+        </div>
+        <div class="hero-image" data-aos="zoom-in" data-aos-duration="1500">
+            <img src="hero.png" alt="Dynamic Technology Landscape illustration">
+        </div>
+    </section>
+
+    <!-- 2. Interactive Map Section -->
+    <section id="map-zone">
+        <div class="section-header" data-aos="fade-up">
+            <div class="glimpse-bar"></div>
+            <h2>Commercial Intelligence Map</h2>
+            <p>Live geographical survey data. Search cities to fly between commercial nodes.</p>
+        </div>
+        
+        <div class="map-wrapper" data-aos="flip-up" data-aos-duration="1500">
+            <div id="map"></div>
+            <!-- Search Widget Overlay -->
+            <div class="map-search-overlay" style="position: absolute; top: 30px; left: 50%; transform: translateX(-50%); z-index: 1000; background: white; padding: 12px 25px; border-radius: 100px; box-shadow: 0 15px 40px rgba(0,0,0,0.15); display: flex; align-items: center; gap: 15px; width: 90%; max-width: 500px;">
+                <input type="text" id="citySearch" placeholder="Search major cities (e.g. Pune, Delhi)..." style="flex: 1; border: none; outline: none; font-size: 1rem; font-family: inherit;">
+                <button onclick="navCity()" style="background: var(--primary); color: white; border: none; padding: 10px 25px; border-radius: 50px; font-weight: 700; cursor: pointer; transition: 0.3s;">Search</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Quantitative Dashboard -->
+    <section id="insights">
+        <div class="section-header" data-aos="fade-up">
+            <div class="glimpse-bar"></div>
+            <h2>Quantitative Data Insights</h2>
+            <p>Visualizing the results of our 50-shop survey across local micro-markets.</p>
+        </div>
+
+        <div class="viz-grid">
+            <div class="viz-card" data-aos="fade-right" data-aos-delay="100">
+                <h4>Digital Payment Usage</h4>
+                <div style="height: 380px;"><canvas id="payDoughnut"></canvas></div>
+            </div>
+            <div class="viz-card" data-aos="fade-left" data-aos-delay="200">
+                <h4>Digital Tool Adoption</h4>
+                <div style="height: 380px;"><canvas id="toolBar"></canvas></div>
+            </div>
+        </div>
+
+        <div class="insight-text" style="text-align: center; margin-top: 60px; max-width: 800px; margin-left: auto; margin-right: auto;" data-aos="fade-up">
+            <p style="font-size: 1.25rem; color: var(--text-sub); line-height: 1.8;">Our data confirms that **UPI leads with 70%** of transaction volume in small businesses, signaling a massive shift away from cash toward digital transparency.</p>
+        </div>
+    </section>
+
+    <!-- 4. Smart Billing Simulator -->
+    <section id="demo">
+        <div class="section-header" data-aos="fade-up">
+            <div class="glimpse-bar"></div>
+            <h2>Smart POS Simulator</h2>
+            <p>A hands-on demonstration of simplified billing logic for small retailers.</p>
+        </div>
+
+        <div class="pos-shell" data-aos="zoom-in-up" data-aos-duration="1200">
+            <div class="pos-in">
+                <h3 style="margin-bottom: 40px; font-size: 1.6rem;">Inventory Entry</h3>
+                <div class="form-group" style="margin-bottom: 30px;">
+                    <label style="display:block; font-weight:700; margin-bottom:12px;">Product Label</label>
+                    <input type="text" id="pName" placeholder="e.g. Milk 1L" style="width: 100%; padding: 18px; border: 2.5px solid #f1f5f9; border-radius: 18px; outline: none; font-family: inherit;">
+                </div>
+                <div class="form-group" style="margin-bottom: 30px;">
+                    <label style="display:block; font-weight:700; margin-bottom:12px;">Amount (₹)</label>
+                    <input type="number" id="pPrice" placeholder="Price per unit" style="width: 100%; padding: 18px; border: 2.5px solid #f1f5f9; border-radius: 18px; outline: none; font-family: inherit;">
+                </div>
+                <button onclick="addToBill()" class="btn-prime pulse-btn" style="width: 100%; justify-content: center; border: none;">Record Transaction <i class="fas fa-plus-circle"></i></button>
+            </div>
+            <div class="pos-out">
+                <div class="bill-header" style="text-align: center; border-bottom: 2px solid #f1f5f9; padding-bottom: 30px; margin-bottom: 35px;">
+                    <h3 style="letter-spacing: 6px; font-size: 0.95rem; color: #94a3b8;">DIGITAL INVOICE REFRESH</h3>
+                </div>
+                <!-- Records List -->
+                <div id="billRec" style="min-height: 220px; font-size: 1.15rem; color: #475569;">
+                    <p style="text-align: center; color: #cbd5e1; font-style: italic;">Awaiting field data entry...</p>
+                </div>
+                <!-- Total Footer -->
+                <div class="bill-total" style="border-top: 3px solid #1e293b; margin-top: 40px; padding-top: 35px; display: flex; justify-content: space-between; font-weight: 900; font-size: 2.5rem;">
+                    <span>TOTAL:</span>
+                    <span id="billVal" style="color: var(--primary);">₹ 0</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="f-container" style="display: grid; grid-template-columns: 2fr 1fr 1.5fr; gap: 80px; padding-bottom: 100px; border-bottom: 1px solid rgba(255,255,255,0.05);">
+            <div class="f-info">
+                <a href="#" class="f-logo">SmartBiz</a>
+                <p style="font-size: 1.2rem; line-height: 1.8; opacity: 0.7;">Advancing commercial intelligence through rigorous field research and technological integration.</p>
+            </div>
+            <div class="f-nav">
+                <h4 style="color: white; margin-bottom: 30px;">Quick Links</h4>
+                <ul class="nav-links" style="display: block;">
+                    <li style="margin-bottom: 15px;"><a href="#home">Home</a></li>
+                    <li style="margin-bottom: 15px;"><a href="#map-zone">Map View</a></li>
+                    <li style="margin-bottom: 15px;"><a href="#insights">Study Findings</a></li>
+                </ul>
+            </div>
+            <div class="f-metadata">
+                <h4>Academic Credentials</h4>
+                <div class="meta-item">
+                    <i class="fas fa-user-graduate"></i>
+                    <div class="meta-content">
+                        <strong>Student Name:</strong>
+                        <span>Gaurav Digambar Thorat</span>
+                    </div>
+                </div>
+                <div class="meta-item">
+                    <i class="fas fa-id-badge"></i>
+                    <div class="meta-content">
+                        <strong>Roll / DIV:</strong>
+                        <span>120 / A</span>
+                    </div>
+                </div>
+                <div class="meta-item">
+                    <i class="fas fa-university"></i>
+                    <div class="meta-content">
+                        <strong>Department:</strong>
+                        <span>B.Sc (IT) | Class 2026</span>
+                    </div>
+                </div>
+                <div class="meta-item">
+                    <i class="fas fa-code-branch"></i>
+                    <div class="meta-content">
+                        <strong>Project ID:</strong>
+                        <span>DT-992-SEC</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="f-bottom" style="text-align: center; padding-top: 50px; font-size: 0.9rem; opacity: 0.4;">
+            &copy; 2026 Academic Submission | Built with HTML5, CSS3, and JavaScript.
+        </div>
+    </footer>
+
+    <!-- Core Libraries (CDNs) -->
+    <!-- AOS JS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Leaflet Map JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <!-- Floating Chatbot Assistant -->
+    <div id="chat-widget" class="chat-closed">
+        <div id="chat-header">
+            <div class="chat-avatar">
+                <i class="fas fa-robot"></i>
+                <div class="online-status"></div>
+            </div>
+            <div class="chat-header-info">
+                <span>SmartBiz AI Assistant</span>
+                <small>Research Guide Online</small>
+            </div>
+            <button id="close-chat" onclick="toggleChat()"><i class="fas fa-times"></i></button>
+        </div>
+        <div id="chat-body">
+            <div class="msg bot">Hello Gaurav Thorat! 👋 I am your research assistant. Ask me anything about this field study!</div>
+        </div>
+        <div id="chat-footer">
+            <input type="text" id="chat-input" placeholder="Ask about Tally, UPI, etc..." onkeypress="if(event.key==='Enter') sendChat()">
+            <button id="mic-btn" onclick="startSpeech()"><i class="fas fa-microphone-alt"></i></button>
+            <button onclick="sendChat()"><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    <!-- Enhanced Trigger with Tooltip -->
+    <div id="chat-trigger-wrap">
+        <div class="chat-tooltip">Need help with the survey? ✨</div>
+        <button id="chat-trigger" onclick="toggleChat()">
+            <i class="fas fa-robot"></i>
+        </button>
+    </div>
+
+    <!-- Professional External Script -->
+    <script src="script.js"></script>
+</body>
+</html>
